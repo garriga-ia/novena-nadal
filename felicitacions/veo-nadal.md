@@ -40,19 +40,32 @@ Si una versió canvia la forma del monestir (torres, arcs, finestres), descarteu
 
 ## Pla 1 · La vall de Ripoll al vespre (només text)
 
-Pla general: aquí no cal que es reconegui cap edifici concret.
+Vista d'ocell del poble, basada en la vista aèria real de Ripoll. El que el fa reconeixible és la forma de **Y**: dues valls amb el seu riu que s'ajunten al mig del poble, una falca de casc antic entre tots dos rius, i el riu que en surt sol cap avall.
+
+No feu servir la imatge de satèl·lit com a primer fotograma, perquè té drets i és de dia. Només ens ha servit de referència per escriure la descripció.
 
 ```
 Vertical 9:16. Slow cinematic aerial drone shot at blue hour on Christmas Eve,
-gliding gently down a narrow green valley in the Catalan Pyrenees towards a small
-old town of terracotta-roofed houses where two rivers meet. Forested mountains on
-both sides with a dusting of snow on the peaks, light snowfall. One by one the
-warm windows and Christmas street lights of the town switch on. In the centre of
-the town, a tall square Romanesque stone bell tower stands out, softly floodlit.
-Peaceful, warm, magical atmosphere. Smooth slow camera movement, no shaking.
-Upper third of the frame is open evening sky. No text, no people close-up,
-no music; ambient sound only.
+high above a small old town in the Catalan Pyrenees, looking north up the
+valley, slowly descending and gliding forward. The town is shaped like a letter
+Y: two rivers come down from two separate valleys, one from the upper left and
+one from the upper right, and meet in the very centre of the town, enclosing a
+pointed wedge of old town between them; below the junction they continue as a
+single river flowing towards the bottom of the frame. Dense blocks of old houses
+with terracotta tile roofs, lightly dusted with snow, fill the wedge and spread
+up both valleys and along the river. A main road and a railway line run beside
+the river on the right side of the town. Steep mountains covered in dark pine
+and oak forest rise on both sides; open meadows on the lower slopes to the left;
+snowy peaks in the far distance. Near the point where the two rivers meet stands
+a tall square Romanesque stone bell tower, softly floodlit in gold. As the
+camera descends, the warm street lights and windows switch on neighbourhood by
+neighbourhood, until the whole Y-shaped town glows golden under the deep blue
+sky. Light snowfall. Smooth, slow, steady camera movement, no shaking. Keep the
+upper third of the frame as evening sky and distant mountains. No text, no
+music; ambient sound only.
 ```
+
+Si Veo no encerta la forma de Y, proveu de començar la descripció amb aquesta frase: *«Aerial view of a town built where two river valleys join in a Y shape»*.
 
 ## Pla 2 · La façana del Monestir de nit (des d'imatge)
 
