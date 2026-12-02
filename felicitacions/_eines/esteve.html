@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ca"><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts/fonts-local.css">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Vídeo de Sant Esteve · El grup del bon dia · Ripoll
+window.DURATION = 34.5;
+const W = 1080, H = 1920;
+const main = document.getElementById('c').getContext('2d');
+let g = main;
+const off = document.createElement('canvas'); off.width = W; off.height = H;
+const offg = off.getContext('2d');
+</script>
+<script src="comu.js"></script>
+<script src="textura.js"></script>
+<script src="extres.js"></script>
+<script>
+const WX0 = 300, WX1 = 780, WY0 = 690, WY1 = 1190;     // finestra
+const REVEAL = 4.6;                                     // la campana de plata s'aixeca
+const CLINK = 20.6;                                     // brindis
+
+const DUST = Array.from({length: 40}, (_, i) => { const r = mulberry32(700 + i); return {x: r(), y: r(), s: 1 + r() * 2.2, p: r() * 6.28}; });
+const SPOTS = Array.from({length: 46}, (_, i) => { const r = mulberry32(1300 + i); return {x: (r() * 2 - 1) * 170, y: (r() * 2 - 1) * 62, r: 4 + r() * 11, a: 0.25 + r() * 0.45}; });
+const WIN_SNOW = Array.from({length: 45}, (_, i) => { const r = mulberry32(1500 + i); return {x: r(), y: r(), r: 1.5 + r() * 2.5, v: 35 + r() * 30}; });
+
+function wall(t) {
+  const gr = g.createLinearGradient(0, 0, 0, 1300);
+  gr.addColorStop(0, '#3d1513'); gr.addColorStop(1, '#7d2d24');
+  g.fillStyle = gr; g.fillRect(-200, -200, W + 400, 1600);
+  // paper pintat amb rombes daurats molt suaus
+  g.fillStyle = 'rgba(240,200,120,.07)';
+  for (let y = 40; y < 1300; y += 90) for (let x = (y / 90 % 2) * 45; x < W + 50; x += 90) {
+    g.beginPath(); g.moveTo(x, y - 12); g.lineTo(x + 8, y); g.lineTo(x, y + 12); g.lineTo(x - 8, y); g.closePath(); g.fill();
+  }
+  // sòcol de fusta
+  g.fillStyle = '#4a2416'; g.fillRect(-200, 1180, W + 400, 120);
+}
+
+function outside(t) {
+  g.save(); g.beginPath(); g.rect(WX0, WY0, WX1 - WX0, WY1 - WY0); g.clip();
+  const sg = g.createLinearGradient(0, WY0, 0, WY1);
+  sg.addColorStop(0, '#8fb0d6'); sg.addColorStop(1, '#e3ecf5');
+  g.fillStyle = sg; g.fillRect(WX0, WY0, WX1 - WX0, WY1 - WY0);
+  // muntanya amb l'antena, nevada
+  g.fillStyle = '#7d8fa3';
+  g.beginPath(); g.moveTo(WX0, 960); g.bezierCurveTo(380, 870, 430, 820, 470, 812); g.bezierCurveTo(540, 830, 640, 900, WX1, 930); g.lineTo(WX1, WY1); g.lineTo(WX0, WY1); g.fill();
+  g.fillStyle = 'rgba(245,248,252,.85)';
+  g.beginPath(); g.moveTo(420, 835); g.bezierCurveTo(445, 818, 460, 812, 470, 812); g.bezierCurveTo(500, 818, 520, 830, 540, 845); g.lineTo(505, 842); g.lineTo(470, 830); g.lineTo(440, 845); g.fill();
+  g.strokeStyle = '#5a6778'; g.lineWidth = 2; line([470, 812], [470, 778]);
+  // torre de la teulada piramidal i campanar (de dia)
+  const st = '#c9a57a';
+  g.fillStyle = st; g.fillRect(470, 1000, 62, 190); texRect(470, 1000, 62, 190, 0.5);
+  g.fillStyle = '#56606f'; poly([[465, 1002], [501, 962], [537, 1002]]);
+  g.fillStyle = '#f4f7fb'; poly([[481, 985], [501, 962], [521, 985], [501, 976]]);
+  g.fillStyle = st; g.fillRect(560, 880, 62, 310); texRect(560, 880, 62, 310, 0.5);
+  for (let i = 0; i < 5; i++) { g.fillStyle = st; g.fillRect(561 + i * 12.6, 868, 7, 13); g.fillStyle = '#f4f7fb'; g.fillRect(561 + i * 12.6, 866, 7, 3); }
+  g.fillStyle = '#3a3040';
+  for (const yy of [905, 945]) { g.fillRect(569, yy, 7, 18); g.fillRect(578, yy, 7, 18); g.fillRect(597, yy, 7, 18); g.fillRect(606, yy, 7, 18); }
+  for (const yy of [995, 1050, 1105]) { g.fillRect(573, yy, 10, 22); g.fillRect(600, yy, 10, 22); }
+  for (let i = 0; i < 6; i++) g.fillRect(476 + i * 9.5, 1012, 5, 14);
+  // teulades nevades del poble en primer terme
+  for (let i = 0; i < 7; i++) {
+    const x = WX0 - 20 + i * 80, y = 1110 + (i % 3) * 18;
+    g.fillStyle = i % 2 ? '#b9876a' : '#a87458'; g.fillRect(x, y, 76, 120);
+    g.fillStyle = '#f2f5fa'; poly([[x - 6, y + 2], [x + 38, y - 26], [x + 82, y + 2]]);
+    g.fillStyle = '#5a4a50'; g.fillRect(x + 16, y + 28, 12, 16); g.fillRect(x + 48, y + 28, 12, 16);
+  }
+  for (const s of WIN_SNOW) {
+    const y = WY0 + ((s.y * 600 + s.v * t) % (WY1 - WY0)), x = WX0 + s.x * (WX1 - WX0) + Math.sin(t + s.p * 9) * 6;
+    g.fillStyle = 'rgba(255,255,255,.95)'; g.beginPath(); g.arc(x, y, s.r, 0, 7); g.fill();
+  }
+  g.restore();
+  // marc i ampit
+  g.strokeStyle = '#f0e6d6'; g.lineWidth = 22; g.strokeRect(WX0, WY0, WX1 - WX0, WY1 - WY0);
+  g.lineWidth = 10; line([540, WY0], [540, WY1]); line([WX0, 930], [WX1, 930]);
+  // cortines daurades
+  for (const [x0, dir] of [[262, 1], [818, -1]]) {
+    const cg = g.createLinearGradient(x0 - 60, 0, x0 + 60, 0);
+    cg.addColorStop(0, '#9c7a3c'); cg.addColorStop(0.5, '#d9b768'); cg.addColorStop(1, '#8a6a30');
+    g.fillStyle = cg;
+    g.beginPath(); g.moveTo(x0 - 62, WY0 - 50); g.lineTo(x0 + 62, WY0 - 50);
+    g.quadraticCurveTo(x0 + 14 * dir, WY0 + 260, x0 + 52 * dir, WY1 + 40); g.lineTo(x0 - 50 * dir, WY1 + 40);
+    g.quadraticCurveTo(x0 - 30 * dir, WY0 + 260, x0 - 62, WY0 - 50); g.fill();
+    g.fillStyle = '#a3291f'; g.fillRect(x0 - 34, WY0 + 300, 68, 14);
+  }
+  // garlanda amb llaç vermell
+  g.strokeStyle = '#1f5a3a'; g.lineWidth = 24; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(WX0 - 60, WY0 - 34); g.quadraticCurveTo(540, WY0 + 40, WX1 + 60, WY0 - 34); g.stroke(); g.lineCap = 'butt';
+  for (let i = 0; i <= 10; i++) {
+    const u = i / 10, x = (1 - u) * (1 - u) * (WX0 - 60) + 2 * u * (1 - u) * 540 + u * u * (WX1 + 60);
+    const y = (1 - u) * (1 - u) * (WY0 - 34) + 2 * u * (1 - u) * (WY0 + 40) + u * u * (WY0 - 34);
+    g.fillStyle = i % 2 ? '#c0392b' : '#e0a93a'; g.beginPath(); g.arc(x, y + 8, 8, 0, 7); g.fill();
+  }
+  g.fillStyle = '#b3261e';
+  g.beginPath(); g.ellipse(515, WY0 + 4, 26, 14, -0.3, 0, 7); g.ellipse(565, WY0 + 4, 26, 14, 0.3, 0, 7); g.fill();
+  poly([[530, WY0 + 10], [512, WY0 + 70], [530, WY0 + 62], [540, WY0 + 14]]); poly([[550, WY0 + 10], [568, WY0 + 70], [550, WY0 + 62], [540, WY0 + 14]]);
+  // raigs de llum de dia que entren a la sala
+  g.save(); g.globalCompositeOperation = 'screen';
+  const lg = g.createLinearGradient(0, WY0, 0, 1700);
+  lg.addColorStop(0, 'rgba(220,235,255,.14)'); lg.addColorStop(1, 'rgba(220,235,255,0)');
+  g.fillStyle = lg; poly([[WX0 + 20, WY0 + 20], [WX1 - 20, WY0 + 20], [WX1 + 200, 1700], [WX0 + 60, 1700]]);
+  g.restore();
+}
+
+function table(t) {
+  // estovalles blanques amb camí de taula vermell
+  const tg = g.createLinearGradient(0, 1250, 0, 1700);
+  tg.addColorStop(0, '#e9e2d6'); tg.addColorStop(1, '#fbf8f2');
+  g.fillStyle = tg; poly([[150, 1250], [930, 1250], [1160, 1700], [-80, 1700]]);
+  g.fillStyle = '#efe9df'; g.fillRect(-80, 1700, W + 160, 240);
+  g.strokeStyle = 'rgba(160,150,135,.35)'; g.lineWidth = 3;
+  for (let x = 40; x < W; x += 110) { g.beginPath(); g.moveTo(x, 1702); g.quadraticCurveTo(x + 18, 1820, x - 6, 1920); g.stroke(); }
+  g.fillStyle = '#a3291f'; poly([[470, 1250], [610, 1250], [700, 1700], [380, 1700]]); g.fillRect(380, 1700, 320, 220);
+  g.fillStyle = 'rgba(240,200,110,.6)'; g.fillRect(380, 1700, 320, 6);
+  // centre de taula: espelmes i grèvol
+  for (const cx of [510, 570]) {
+    g.fillStyle = '#f3ead8'; g.fillRect(cx - 9, 1205, 18, 70);
+    const fl = 1 + 0.12 * Math.sin(t * 13 + cx) + 0.07 * Math.sin(t * 7.1 + cx);
+    glow(cx, 1192, 80 * fl, 'rgba(255,190,90,.35)');
+    g.fillStyle = '#ffd36b'; g.beginPath(); g.ellipse(cx, 1190, 6, 15 * fl, Math.sin(t * 4 + cx) * 0.1, 0, 7); g.fill();
+  }
+  g.fillStyle = '#1f5a3a';
+  for (const [x, a] of [[470, -0.4], [500, 0.3], [580, -0.3], [610, 0.4]]) { g.save(); g.translate(x, 1272); g.rotate(a); g.beginPath(); g.ellipse(0, 0, 26, 10, 0, 0, 7); g.fill(); g.restore(); }
+  g.fillStyle = '#c0392b'; for (const x of [528, 540, 552]) { g.beginPath(); g.arc(x, 1270, 6, 0, 7); g.fill(); }
+  // plata amb torrons i neules
+  g.fillStyle = '#f7f3ea'; g.beginPath(); g.ellipse(275, 1300, 95, 32, 0, 0, 7); g.fill();
+  g.strokeStyle = '#d9b45a'; g.lineWidth = 3; g.stroke();
+  const tor = [['#f3e2b0', '#c99a55'], ['#6b3a1e', '#4a2510'], ['#f6efe0', '#d9c8a0']];
+  tor.forEach(([a, b], i) => { g.fillStyle = a; g.fillRect(215 + i * 38, 1280, 32, 20); g.fillStyle = b; g.fillRect(215 + i * 38, 1296, 32, 6); });
+  for (let i = 0; i < 4; i++) {
+    const nx = 230 + i * 26, ny = 1262 - (i % 2) * 6;
+    const ng = g.createLinearGradient(0, ny - 8, 0, ny + 8); ng.addColorStop(0, '#f2cf86'); ng.addColorStop(1, '#c48a3a');
+    g.fillStyle = ng; g.save(); g.translate(nx, ny); g.rotate(-0.25); g.fillRect(-46, -7, 92, 14); g.fillStyle = 'rgba(120,70,20,.4)'; for (let k = -40; k < 46; k += 12) g.fillRect(k, -7, 2, 14); g.restore();
+  }
+  // ampolla de cava
+  g.fillStyle = '#1f3b25'; g.fillRect(790, 1150, 54, 140); g.beginPath(); g.moveTo(790, 1152); g.quadraticCurveTo(817, 1110, 806, 1080); g.lineTo(828, 1080); g.quadraticCurveTo(817, 1110, 844, 1152); g.fill();
+  g.fillStyle = '#d9b45a'; g.fillRect(804, 1072, 26, 34); g.fillStyle = '#f2ead8'; g.fillRect(796, 1198, 42, 48);
+  g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(797, 1160, 6, 120);
+  // plats i coberts
+  for (const [x, y, s] of [[175, 1440, 0.9], [905, 1440, 0.9], [215, 1640, 1.15], [865, 1640, 1.15]]) {
+    g.fillStyle = 'rgba(120,100,80,.18)'; g.beginPath(); g.ellipse(x + 4, y + 8, 105 * s, 34 * s, 0, 0, 7); g.fill();
+    g.fillStyle = '#ffffff'; g.beginPath(); g.ellipse(x, y, 100 * s, 32 * s, 0, 0, 7); g.fill();
+    g.strokeStyle = '#a3291f'; g.lineWidth = 3; g.beginPath(); g.ellipse(x, y, 88 * s, 27 * s, 0, 0, 7); g.stroke();
+    g.strokeStyle = '#b8b8c0'; g.lineWidth = 5 * s; line([x - 120 * s, y - 20 * s], [x - 116 * s, y + 26 * s]); line([x + 120 * s, y - 20 * s], [x + 116 * s, y + 26 * s]);
+  }
+}
+
+function dish(t) {
+  const cx = 540, cy = 1470;
+  g.fillStyle = 'rgba(90,60,40,.25)'; g.beginPath(); g.ellipse(cx + 6, cy + 18, 250, 104, 0, 0, 7); g.fill();
+  const dg = g.createLinearGradient(0, cy - 100, 0, cy + 100);
+  dg.addColorStop(0, '#c46a3a'); dg.addColorStop(1, '#8a4020');
+  g.fillStyle = dg; g.beginPath(); g.ellipse(cx, cy, 245, 100, 0, 0, 7); g.fill();
+  g.fillStyle = '#e9cf98'; g.beginPath(); g.ellipse(cx, cy - 4, 212, 80, 0, 0, 7); g.fill();
+  // sis canelons arrenglerats, amb el farcit visible als extrems
+  g.save(); g.beginPath(); g.ellipse(cx, cy - 4, 212, 80, 0, 0, 7); g.clip();
+  g.fillStyle = '#b8743a'; g.fillRect(cx - 220, cy - 90, 440, 180);            // salsa rossa del fons
+  for (let i = 0; i < 6; i++) {
+    const yy = cy - 62 + i * 25, half = 168 - Math.abs(i - 2.5) * 16, h = 23;
+    const rg = g.createLinearGradient(0, yy - h / 2, 0, yy + h / 2);
+    rg.addColorStop(0, '#fff6dc'); rg.addColorStop(0.45, '#f1d9a0'); rg.addColorStop(1, '#b98a4c');
+    g.fillStyle = rg;
+    g.beginPath(); g.moveTo(cx - half, yy - h / 2); g.lineTo(cx + half, yy - h / 2);
+    g.arc(cx + half, yy, h / 2, -Math.PI / 2, Math.PI / 2); g.lineTo(cx - half, yy + h / 2);
+    g.arc(cx - half, yy, h / 2, Math.PI / 2, Math.PI * 1.5); g.fill();
+    // extrem esquerre: el farcit de carn
+    g.fillStyle = '#f7e6bd'; g.beginPath(); g.ellipse(cx - half - 2, yy, 8, h / 2 - 1, 0, 0, 7); g.fill();
+    g.fillStyle = '#8a4a2a'; g.beginPath(); g.ellipse(cx - half - 2, yy, 5, h / 2 - 5, 0, 0, 7); g.fill();
+    // ombra entre canelons
+    g.fillStyle = 'rgba(110,60,25,.35)'; g.fillRect(cx - half, yy + h / 2 - 3, half * 2, 4);
+  }
+  // beixamel que regalima pel mig i gratinat daurat
+  g.fillStyle = 'rgba(255,248,228,.92)';
+  g.beginPath(); g.moveTo(cx - 120, cy - 70);
+  for (let k = 0; k <= 12; k++) { const yy = cy - 70 + k * 12; g.lineTo(cx - 70 + Math.sin(k * 1.3) * 22, yy); }
+  for (let k = 12; k >= 0; k--) { const yy = cy - 70 + k * 12; g.lineTo(cx + 60 + Math.cos(k * 1.1) * 24, yy); }
+  g.closePath(); g.fill();
+  for (const s of SPOTS.slice(0, 26)) {
+    const gg = g.createRadialGradient(cx + s.x * 0.7, cy - 4 + s.y, 0, cx + s.x * 0.7, cy - 4 + s.y, s.r * 1.4);
+    gg.addColorStop(0, `rgba(175,110,45,${s.a * 0.6})`); gg.addColorStop(1, 'rgba(170,100,40,0)');
+    g.fillStyle = gg; g.fillRect(cx + s.x * 0.7 - s.r * 1.4, cy - 4 + s.y - s.r * 1.4, s.r * 2.8, s.r * 2.8);
+  }
+  g.restore();
+  // vora gratinada de la safata
+  g.strokeStyle = 'rgba(120,60,25,.55)'; g.lineWidth = 6; g.beginPath(); g.ellipse(cx, cy - 4, 212, 80, 0, 0, 7); g.stroke();
+  // vapor
+  const steamA = t < REVEAL ? 0 : Math.min(1, (t - REVEAL) / 0.8) * (1 + 1.4 * Math.max(0, 1 - (t - REVEAL) / 3));
+  if (steamA > 0) {
+    g.save(); g.lineCap = 'round'; g.filter = 'blur(7px)';
+    for (let i = 0; i < 7; i++) {
+      for (let k = 0; k < 3; k++) {
+        const ph = ((t * 0.32 + i * 0.137 + k * 0.33) % 1);
+        const x0 = cx - 150 + i * 50, y0 = cy - 30 - ph * 300;
+        g.strokeStyle = `rgba(255,255,255,${0.3 * steamA * Math.sin(ph * Math.PI)})`; g.lineWidth = 16 + ph * 18;
+        g.beginPath(); g.moveTo(x0 + Math.sin(t * 1.5 + i) * 10, y0 + 60);
+        g.bezierCurveTo(x0 + 30 * Math.sin(ph * 6 + i), y0 + 30, x0 - 30 * Math.sin(ph * 5 + i), y0 - 10, x0 + 12 * Math.sin(ph * 7), y0 - 50); g.stroke();
+      }
+    }
+    g.restore();
+  }
+  // campana de plata que es destapa
+  const lift = easeInOut(clamp((t - REVEAL) / 1.3));
+  const ca = 1 - clamp((t - REVEAL - 0.6) / 0.8);
+  if (ca > 0) {
+    g.save(); g.globalAlpha = ca; g.translate(0, -lift * 330);
+    const sg = g.createLinearGradient(cx - 230, 0, cx + 230, 0);
+    sg.addColorStop(0, '#8d939c'); sg.addColorStop(0.35, '#f4f6f9'); sg.addColorStop(0.6, '#c3c8cf'); sg.addColorStop(1, '#7b818a');
+    g.fillStyle = sg; g.beginPath(); g.ellipse(cx, cy - 6, 232, 220, 0, Math.PI, 0); g.lineTo(cx + 232, cy - 6); g.closePath(); g.fill();
+    g.fillStyle = '#9aa0a8'; g.beginPath(); g.ellipse(cx, cy - 4, 236, 22, 0, 0, Math.PI); g.fill();
+    g.fillStyle = '#d6dae0'; g.beginPath(); g.ellipse(cx, cy - 232, 26, 14, 0, 0, 7); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.ellipse(cx - 100, cy - 120, 26, 70, -0.5, 0, 7); g.fill();
+    g.restore();
+  }
+  if (t > REVEAL + 0.2) burstSparkles(cx, cy - 120, t, REVEAL + 0.2, 16, '#fff2cf');
+}
+
+function flute(x, y, ang, t) {      // copa de cava; (x, y) = vora superior
+  g.save(); g.translate(x, y); g.rotate(ang);
+  const bw = 46, bh = 200;
+  g.fillStyle = 'rgba(255,255,255,.14)';
+  g.beginPath(); g.moveTo(-bw, 0); g.lineTo(bw, 0); g.quadraticCurveTo(bw * 0.9, bh * 0.85, 0, bh); g.quadraticCurveTo(-bw * 0.9, bh * 0.85, -bw, 0); g.fill();
+  g.save(); g.clip();
+  const lg = g.createLinearGradient(0, 40, 0, bh); lg.addColorStop(0, '#f8e2a0'); lg.addColorStop(1, '#e0b04a');
+  g.fillStyle = lg; g.fillRect(-bw, 40, bw * 2, bh);
+  for (let i = 0; i < 14; i++) { const r = mulberry32(i + 40); const by = bh - ((t * 90 + r() * 200) % (bh - 50)); g.fillStyle = 'rgba(255,255,240,.85)'; g.beginPath(); g.arc((r() * 2 - 1) * bw * 0.5, by, 2 + r() * 2, 0, 7); g.fill(); }
+  g.restore();
+  g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 3;
+  g.beginPath(); g.moveTo(-bw, 0); g.quadraticCurveTo(-bw * 0.9, bh * 0.85, 0, bh); g.quadraticCurveTo(bw * 0.9, bh * 0.85, bw, 0); g.stroke();
+  g.beginPath(); g.ellipse(0, 0, bw, 9, 0, 0, 7); g.stroke();
+  g.fillStyle = 'rgba(255,255,255,.4)'; g.fillRect(-bw * 0.6, 20, 6, bh * 0.6);
+  g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 7; line([0, bh], [0, bh + 120]);
+  g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.ellipse(0, bh + 122, 52, 12, 0, 0, 7); g.fill();
+  g.restore();
+}
+function toast(t) {
+  if (t < 19.0) return;
+  const u = easeInOut(clamp((t - 19.0) / (CLINK - 19.0)));
+  const back = easeInOut(clamp((t - CLINK - 0.25) / 1.6));
+  const lx = -160 + u * (475 + 160) - back * 90, rx = 1240 - u * (1240 - 605) + back * 90;
+  const yy = 1500 - u * 560 + back * 170;
+  flute(lx, yy, 0.26 - back * 0.14, t); flute(rx, yy, -0.26 + back * 0.14, t);
+  if (t > CLINK) { glow(540, yy - 6 + back * 0, 140 * (1 - clamp((t - CLINK) / 1.2)), 'rgba(255,240,200,.6)'); burstSparkles(540, 935, t, CLINK, 22, '#ffe9a8'); }
+}
+
+function dust(t) {
+  g.save(); g.globalCompositeOperation = 'screen';
+  for (const d of DUST) {
+    const x = WX0 + 40 + d.x * 520 + Math.sin(t * 0.3 + d.p) * 30 + d.y * 160, y = WY0 + 60 + ((d.y * 900 + t * 8) % 900);
+    g.fillStyle = `rgba(255,245,220,${0.25 + 0.2 * Math.sin(t + d.p)})`; g.beginPath(); g.arc(x, y, d.s, 0, 7); g.fill();
+  }
+  g.restore();
+}
+
+window.draw = function (t) {
+  g = main;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none';
+  const z = 1 + 0.06 * easeInOut(clamp(t / DURATION));
+  g.setTransform(z, 0, 0, z, (1 - z) * 540, (1 - z) * 1350);
+  wall(t); outside(t); table(t); dish(t); dust(t);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  toast(t);
+  finish(t, 680);
+  showText(t, 5.8, 11.8, ['Avui, canelons!'], 400, '700 122px "Playfair Display"', '#ffffff', 0);
+  showText(t, 12.8, 18.8, ['Que duri la festa', 'i la bona companyia'], 330, '700 78px Lora', '#ffffff', 100);
+  if (t > 21.0) {
+    const a = ease(clamp((t - 21.0) / 1.1)), sc = 0.9 + 0.1 * easeOutBack(clamp((t - 21.0) / 1.3));
+    g.save(); g.translate(W / 2, 320); g.scale(sc, sc); g.globalAlpha = a;
+    g.font = '700 116px "Playfair Display"'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.shadowColor = 'rgba(255,200,90,.75)'; g.shadowBlur = 36;
+    const gr = g.createLinearGradient(0, -60, 0, 60);
+    gr.addColorStop(0, '#fff3c4'); gr.addColorStop(0.5, '#f3c45a'); gr.addColorStop(1, '#d99a2b');
+    g.fillStyle = gr; g.fillText('Bon Sant Esteve!', 0, 0); g.restore();
+    const r = mulberry32(98);
+    for (let i = 0; i < 12; i++) {
+      const sx = 60 + r() * 960, sy = 230 + r() * 180, ph = r() * 6.28, aa = a * Math.max(0, Math.sin(t * 1.6 + ph)) ** 3;
+      if (aa > 0.02) { g.globalAlpha = aa; sparkle(sx, sy, 9 + r() * 9, '#ffe9b0'); g.globalAlpha = 1; }
+    }
+  }
+  showText(t, 23.0, 99, ['El grup del bon dia'], 470, '700 64px Lora', '#ffffff', 0);
+  showText(t, 23.6, 99, ['· Ripoll ·'], 550, 'italic 500 50px Lora', '#f6d68c', 0);
+  grain(t);
+};
+</script>
+</body></html>
