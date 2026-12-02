@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Novena de Nadal · Del 16 al 24 de desembre</title>
-<meta name="description" content="Toqueu per resar o escoltar la novena del dia. L'enllaç us porta sol al dia que toca.">
+<meta name="description" content="Toqueu per resar o escoltar la novena del dia.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ca_ES">
 <meta property="og:site_name" content="Novena de Nadal">
 <meta property="og:title" content="Novena de Nadal · Del 16 al 24 de desembre">
-<meta property="og:description" content="Toqueu per resar o escoltar la novena del dia. L'enllaç us porta sol al dia que toca.">
+<meta property="og:description" content="Toqueu per resar o escoltar la novena del dia.">
 <meta property="og:url" content="https://garriga-ia.github.io/novena-nadal/">
 <meta property="og:image" content="https://garriga-ia.github.io/novena-nadal/dia-1/preview.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -20,9 +20,7 @@
 <link rel="canonical" href="https://garriga-ia.github.io/novena-nadal/">
 <script>
 (function(){
-  // Entre el 16 i el 24 de desembre, porta directament al dia que toca.
-  // Amb ?llista a l'adreça es mostra sempre la llista.
-  if (location.search.indexOf('llista') !== -1) return;
+  // Del 16 al 24 de desembre, porta directament al dia que toca.
   var t = new Date();
   if (t.getMonth() === 11 && t.getDate() >= 16 && t.getDate() <= 24) {
     location.replace('dia-' + (t.getDate() - 15) + '/');
@@ -32,54 +30,27 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fbf5e9;color:#322919;font-family:Georgia,"Times New Roman",serif;font-size:22px;line-height:1.5}
-main{max-width:780px;margin:0 auto;padding:28px 16px 40px}
-header{text-align:center;border-bottom:3px solid #caab59;padding-bottom:20px;margin-bottom:22px}
+main{max-width:780px;margin:0 auto;padding:40px 16px;text-align:center}
 .tree{font-size:56px;line-height:1}
 .eyebrow{font-family:Arial,sans-serif;font-size:19px;font-weight:700;letter-spacing:.04em;color:#285c45;margin:10px 0 6px}
-h1{font-size:40px;line-height:1.18;font-weight:normal;color:#863222;margin:6px 0 10px}
-.intro{color:#5e492f;font-size:20px;margin:0}
-ol{list-style:none;margin:0;padding:0}
-li{margin:0 0 12px}
-a.day{display:flex;align-items:center;gap:14px;background:#fffdf7;border:2px solid #e1d0aa;border-radius:14px;padding:14px 16px;color:inherit;text-decoration:none;min-height:64px}
-a.day:focus-visible{outline:3px solid #a47b21;outline-offset:4px}
-a.day .n{font-family:Arial,sans-serif;font-weight:700;color:#285c45;background:#e8efdf;border-radius:50%;min-width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;font-size:19px}
-a.day .t{display:flex;flex-direction:column}
-a.day small{font-family:Arial,sans-serif;font-size:16px;color:#5e492f}
-a.day.today{border-color:#863222;box-shadow:0 0 0 2px #863222}
-a.day.today small::after{content:" · Avui";font-weight:700;color:#863222}
-footer{text-align:center;color:#285c45;border-top:3px solid #caab59;margin-top:24px;padding-top:18px}
+h1{font-size:40px;line-height:1.18;font-weight:normal;color:#863222;margin:6px 0 16px}
+p{color:#5e492f;margin:0 0 16px}
 @media(min-width:768px){h1{font-size:52px}}
 </style>
 </head>
 <body>
 <main>
-<header>
 <div class="tree" aria-hidden="true">🎄</div>
 <p class="eyebrow">Novena de Nadal</p>
-<h1>Nou dies per preparar el Nadal</h1>
-<p class="intro" id="intro">Del 16 al 24 de desembre. Trieu el dia per resar o escoltar la novena.</p>
-</header>
-<ol>
-<li><a class="day" href="dia-1/"><span class="n">1</span><span class="t">L'esperança<small>16 de desembre</small></span></a></li>
-<li><a class="day" href="dia-2/"><span class="n">2</span><span class="t">La confiança de Maria<small>17 de desembre</small></span></a></li>
-<li><a class="day" href="dia-3/"><span class="n">3</span><span class="t">La fidelitat de sant Josep<small>18 de desembre</small></span></a></li>
-<li><a class="day" href="dia-4/"><span class="n">4</span><span class="t">El camí cap a Betlem<small>19 de desembre</small></span></a></li>
-<li><a class="day" href="dia-5/"><span class="n">5</span><span class="t">No hi havia lloc per a ells<small>20 de desembre</small></span></a></li>
-<li><a class="day" href="dia-6/"><span class="n">6</span><span class="t">La humilitat del pessebre<small>21 de desembre</small></span></a></li>
-<li><a class="day" href="dia-7/"><span class="n">7</span><span class="t">L'anunci als pastors<small>22 de desembre</small></span></a></li>
-<li><a class="day" href="dia-8/"><span class="n">8</span><span class="t">La pau de Nadal<small>23 de desembre</small></span></a></li>
-<li><a class="day" href="dia-9/"><span class="n">9</span><span class="t">Jesús és a punt de néixer<small>24 de desembre · Nit de Nadal</small></span></a></li>
-</ol>
-<footer>Que la llum de Nadal ens ompli d'esperança.</footer>
+<h1 id="titol">Del 16 al 24 de desembre</h1>
+<p id="missatge">Cada dia de la novena rebreu l'enllaç per resar-la o escoltar-la.</p>
 </main>
 <script>
 (function(){
-  var t = new Date(), m = t.getMonth(), d = t.getDate();
-  if (m === 11 && d >= 16 && d <= 24) {
-    var a = document.querySelectorAll('a.day')[d - 16];
-    if (a) { a.classList.add('today'); a.setAttribute('aria-current', 'date'); }
-  } else if ((m === 11 && d < 16) || m < 11) {
-    document.getElementById('intro').textContent = 'La novena comença el 16 de desembre. Mentrestant, podeu veure tots els dies aquí.';
+  var t = new Date();
+  if (t.getMonth() === 11 && t.getDate() >= 25) {
+    document.getElementById('titol').textContent = 'Bon Nadal!';
+    document.getElementById('missatge').textContent = 'Gràcies per haver resat la novena amb nosaltres. Que la llum de Nadal ens ompli d’esperança.';
   }
 })();
 </script>
