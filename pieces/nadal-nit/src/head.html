@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bon Nadal des de Ripoll</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #05081a; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { height: min(100vh, calc(100vw * 16 / 9)); width: auto; aspect-ratio: 9 / 16; display: block; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+"use strict";
+// =====================================================================
+//  BON NADAL DES DE RIPOLL (estil nit) — 9:16, 24.0s @ 120 BPM, 24fps, motion on 1s.
+//  One stage: Ripoll on Christmas night. A falling star lights the town: the upper town's windows as it passes,
+//  the monastery from the portico up when it lands on the bell tower, the fir, then every house on "llum".
+//  The star (white-gold, the only star with a halo) is the constant. Silence 16.5-17.5, the loudest hit at 17.5.
+// =====================================================================
+const FPS = 24, W = 1080, H = 1920;
+const BPM = 120, BEAT = 60 / BPM, E8 = BEAT / 2, E16 = BEAT / 4;
+const DURATION = 24.0;
+const NFRAMES = Math.round(DURATION * FPS);
+const LOOP_T = NFRAMES / FPS;
+const SAFE = { top: 240, bottom: 420, right: 140 };
+const HAND = '"Playfair Display", "Lora", Georgia, "EB Garamond", serif';
+const CX = 540;
+const ERA_LIST = [[0, 24, () => sceneNit()]];
+const SHOTS = [
+  ['fosc',    0, 0.0,  2.0,  'dark Ripoll, snow, close on the bell tower'],
+  ['estel',   0, 2.0,  5.0,  'a falling star crosses the sky; the upper town lights as it passes; pull back'],
+  ['monestir', 0, 5.0, 9.0,  'it lands on the bell tower: the monastery lights from the portico up; the fir lights'],
+  ['avui',    0, 9.0,  12.5, 'Avui és Nadal; people cross the square'],
+  ['llum',    0, 12.5, 16.5, 'Que a cada casa hi hagi llum: every window lights on "llum"'],
+  ['silenci', 0, 16.5, 17.5, 'held: silence'],
+  ['bonnadal', 0, 17.5, 24.0, 'the star flares: Bon Nadal! and the signature'],
+];
+const TIMELINE = {
+  width: W, height: H, fps: FPS, bpm: BPM, duration: DURATION, frames: NFRAMES, loop: LOOP_T, safe: SAFE,
+  format: 'morph-chain',
+  shots: SHOTS.map(([key, era, t0, t1, title], i) => ({ id: i + 1, key, era, t0, t1, title })),
+  cuts: [], morphs: [],
+  cues: { fall: 2.0, land: 5.0, fir: 7.0, avui: 9.0, walk: 9.5, llum0: 12.5, llum: 13.5, quiet: 16.5, hit: 17.5, sign: 18.5, place: 19.25 },
+  acts: [
+    { name: '1 Fosc',     role: 'build',   t0: 0.0,  t1: 5.0 },
+    { name: '2 Llums',    role: 'journey', t0: 5.0,  t1: 12.5 },
+    { name: '3 Llum',     role: 'peak',    t0: 12.5, t1: 16.5 },
+    { name: '4 Silenci',  role: 'silence', t0: 16.5, t1: 17.5 },
+    { name: '5 Bon Nadal', role: 'gift',   t0: 17.5, t1: 20.0 },
+    { name: '6 Final',    role: 'goodbye', t0: 20.0, t1: 24.0 },
+  ],
+  board: [],
+  narration: [],
+};
+window.TIMELINE = TIMELINE;

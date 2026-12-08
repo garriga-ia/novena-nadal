@@ -1,0 +1,8 @@
+{
+  "name": "nadal-nit",
+  "title": "Bon Nadal des de Ripoll",
+  "format": { "width": 1080, "height": 1920, "fps": 24, "bpm": 120, "duration": 24.0, "frames": 576 },
+  "storyFormat": "locked-off build on one stage (the night lights up), one slow pull-back",
+  "style": "nit",
+  "review": { "safe": { "top": 240, "bottom": 420, "right": 140 }, "refs": {} }
+}

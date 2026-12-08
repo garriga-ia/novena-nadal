@@ -1,0 +1,5 @@
+references/
+pieces/*/frames/
+pieces/*/review/
+pieces/*/renders/*.wav
+pieces/*/renders/final*.mp4
