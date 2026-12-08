@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bon Sant Esteve des de Ripoll</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #05081a; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { height: min(100vh, calc(100vw * 16 / 9)); width: auto; aspect-ratio: 9 / 16; display: block; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+"use strict";
+// =====================================================================
+//  BON SANT ESTEVE DES DE RIPOLL (estil nit) — 9:16, 24.0s @ 120 BPM, 24fps, motion on 1s.
+//  The morning after Christmas: the star of the night before fades as the sun rises, the bells ring, the camera dives
+//  through a lit window into the family table: canelons, every chair fills on the beat, glasses up (silence), the toast
+//  (the loudest hit), and back out to Ripoll in the sun: Bon Sant Esteve!
+// =====================================================================
+const FPS = 24, W = 1080, H = 1920;
+const BPM = 120, BEAT = 60 / BPM, E8 = BEAT / 2, E16 = BEAT / 4;
+const DURATION = 24.0;
+const NFRAMES = Math.round(DURATION * FPS);
+const LOOP_T = NFRAMES / FPS;
+const SAFE = { top: 240, bottom: 420, right: 140 };
+const HAND = '"Playfair Display", "Lora", Georgia, "EB Garamond", serif';
+const CX = 540;
+const ERA_LIST = [[0, 8, () => sceneRipoll()], [8, 18, () => sceneInterior()], [18, 24, () => sceneRipoll()]];
+const SHOTS = [
+  ['nit',     0, 0.0,  2.0,  'Ripoll at night, as the Christmas video ended'],
+  ['alba',    0, 2.0,  5.0,  'dawn: the star fades, the sun rises, lights go off; L’endemà de Nadal'],
+  ['campanes', 0, 5.0, 8.0,  'the bells ring; the camera dives into the lit window'],
+  ['canelons', 1, 8.0, 12.0, 'inside: the table is set, the tray of canelons arrives'],
+  ['taula',   1, 12.0, 16.5, 'every chair fills on the beat: Que no hi falti ningú a taula'],
+  ['silenci', 1, 16.5, 17.5, 'glasses up, held: silence'],
+  ['brindis', 1, 17.5, 18.0, 'the toast'],
+  ['bonsant', 2, 18.0, 24.0, 'back out to sunny Ripoll: Bon Sant Esteve!'],
+];
+const TIMELINE = {
+  width: W, height: H, fps: FPS, bpm: BPM, duration: DURATION, frames: NFRAMES, loop: LOOP_T, safe: SAFE,
+  format: 'morph-chain',
+  shots: SHOTS.map(([key, era, t0, t1, title], i) => ({ id: i + 1, key, era, t0, t1, title })),
+  cuts: [8.0, 18.0], morphs: [],
+  cues: { dawn0: 2.0, dawn1: 5.0, bells: 5.0, dive: 5.5, in: 8.0, tray: 9.0, menja: 9.25, sit: [12.0, 12.5, 13.0, 13.5, 14.0, 14.5], taula: 12.0, raise: 16.5, hit: 17.5, out: 18.0, title: 19.5, sign: 20.5, place: 21.25,
+    fall: 0, land: 0, llum: 0, fir: 0, walk: 19.0 },
+  acts: [
+    { name: '1 Alba',     role: 'build',   t0: 0.0,  t1: 8.0 },
+    { name: '2 Canelons', role: 'journey', t0: 8.0,  t1: 12.0 },
+    { name: '3 Taula',    role: 'peak',    t0: 12.0, t1: 16.5 },
+    { name: '4 Silenci',  role: 'silence', t0: 16.5, t1: 17.5 },
+    { name: '5 Brindis',  role: 'gift',    t0: 17.5, t1: 20.0 },
+    { name: '6 Final',    role: 'goodbye', t0: 20.0, t1: 24.0 },
+  ],
+  board: [],
+  narration: [],
+};
+window.TIMELINE = TIMELINE;

@@ -55,10 +55,10 @@ function serifText(str, x, y, size, o = {}) {
   const w = ctx.measureText(str).width;
   ctx.globalAlpha = a;
   if (o.gold) {
-    ctx.shadowColor = 'rgba(255,200,90,0.75)'; ctx.shadowBlur = size * 0.35;
+    ctx.shadowColor = o.shadow ?? 'rgba(255,200,90,0.75)'; ctx.shadowBlur = size * (o.shadow ? 0.12 : 0.35); if (o.shadow) ctx.shadowOffsetY = size * 0.03;
     const g = ctx.createLinearGradient(0, y - size * 0.8, 0, y + size * 0.1); g.addColorStop(0, '#ffe7a3'); g.addColorStop(0.55, PAL.gold); g.addColorStop(1, PAL.goldD);
     ctx.fillStyle = g;
-  } else { ctx.shadowColor = 'rgba(0,0,20,0.5)'; ctx.shadowBlur = size * 0.15; ctx.fillStyle = o.color ?? PAL.white; }
+  } else { ctx.shadowColor = o.shadow ?? 'rgba(0,0,20,0.5)'; ctx.shadowBlur = size * 0.15; ctx.fillStyle = o.color ?? PAL.white; }
   ctx.translate(x, y + (o.dy ?? 0)); ctx.fillText(str, 0, 0);
   ctx.restore();
   return w;

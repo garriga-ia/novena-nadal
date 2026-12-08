@@ -1,0 +1,9 @@
+{
+  "name": "sant-esteve",
+  "title": "Bon Sant Esteve des de Ripoll",
+  "format": { "width": 1080, "height": 1920, "fps": 24, "bpm": 120, "duration": 24.0, "frames": 576 },
+  "storyFormat": "one town, night to day; a dive through a window into the family table and back out on the toast",
+  "style": "nit",
+  "scenes": ["src/ripoll.js", "src/interior.js"],
+  "review": { "safe": { "top": 240, "bottom": 420, "right": 140 }, "refs": {} }
+}
