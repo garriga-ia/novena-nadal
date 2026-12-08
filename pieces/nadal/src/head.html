@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bon Nadal des de Ripoll</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1b1714; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { height: min(100vh, calc(100vw * 16 / 9)); width: auto; aspect-ratio: 9 / 16; display: block; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+"use strict";
+// =====================================================================
+//  BON NADAL DES DE RIPOLL — 9:16, 24.0s = 12 bars @ 120 BPM, 24fps. Cut paper.
+//  The hero is the star (the style's spark, orange, and only it is orange): it wakes over Ripoll on Christmas Eve,
+//  tops the pessebre, watches the tió, and ends on the monastery bell tower. A ray more each world (5 -> 8).
+//  Worlds joined by hero-to-hero morphs (the star itself carries over). Silence 16.5-17.5, loudest hit at 17.5.
+// =====================================================================
+const FPS = 24, W = 1080, H = 1920;
+const BPM = 120, BEAT = 60 / BPM, E8 = BEAT / 2, E16 = BEAT / 4;
+const DURATION = 24.0;
+const NFRAMES = Math.round(DURATION * FPS);
+const LOOP_T = NFRAMES / FPS;
+const SAFE = { top: 240, bottom: 420, right: 140 };
+const HAND = '"Ink Free", "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", "Comic Neue", cursive';
+const CX = 470;
+
+const ERA_LIST = [[0, 6, () => sceneRipoll(false)], [6, 11.5, () => scenePessebre()], [11.5, 19, () => sceneTio()], [19, 24, () => sceneRipoll(true)]];
+const SHOTS = [
+  ['nit',      0, 0.0,  6.0,  'the star wakes over Ripoll and glides down'],
+  ['pessebre', 1, 6.0,  11.5, 'the star tops the pessebre; push in on the caganer'],
+  ['tio',      2, 11.5, 16.5, 'three kids beat the tio'],
+  ['silenci',  2, 16.5, 17.5, 'sticks up, held: silence'],
+  ['regals',   2, 17.5, 19.0, 'the blanket flies: gifts and torrons'],
+  ['bonnadal', 3, 19.0, 24.0, 'back to Ripoll, every window lit, the star on the bell tower: Bon Nadal!'],
+];
+const TIMELINE = {
+  width: W, height: H, fps: FPS, bpm: BPM, duration: DURATION, frames: NFRAMES, loop: LOOP_T, safe: SAFE,
+  format: 'morph-chain',
+  shots: SHOTS.map(([key, era, t0, t1, title], i) => ({ id: i + 1, key, era, t0, t1, title })),
+  cuts: [],
+  morphs: [6.0, 11.5, 19.0],
+  cues: { wake: 1.5, glide: 2.0, lights: [2.5, 3.0, 3.5, 4.0, 4.5], caganer: 8.5, sheep: 9.75, hits0: 12.5, raise: 16.5, gift: 17.5, bon: 20.0, sign: 21.25 },
+  acts: [
+    { name: '1 Nit',      role: 'build',   t0: 0.0,  t1: 6.0 },
+    { name: '2 Pessebre', role: 'journey', t0: 6.0,  t1: 11.5 },
+    { name: '3 Tio',      role: 'peak',    t0: 11.5, t1: 16.5 },
+    { name: '4 Silenci',  role: 'silence', t0: 16.5, t1: 17.5 },
+    { name: '5 Regals',   role: 'gift',    t0: 17.5, t1: 19.0 },
+    { name: '6 Bon Nadal', role: 'goodbye', t0: 19.0, t1: 24.0 },
+  ],
+  board: [
+    { t: 0.75, title: 'l\'estel dorm', sound: 'gairebé silenci', next: '—' },
+    { t: 4.5, title: 'baixa sobre Ripoll', sound: 'campanetes, quinta ascendent', next: 'l\'estel es fa del pessebre' },
+    { t: 7.5, title: 'el pessebre', sound: 'pizzicato', next: 'push al caganer' },
+    { t: 9.75, title: 'el caganer!', sound: 'un blip', next: 'l\'estel salta al tió' },
+    { t: 14.5, title: 'caga tió', sound: 'bastons a corxeres', next: 'bastons enlaire' },
+    { t: 17.0, title: 'silenci', sound: 'res', next: 'cop' },
+    { t: 18.25, title: 'regals!', sound: 'el cop més fort', next: 'l\'estel puja al cel' },
+    { t: 22.5, title: 'Bon Nadal!', sound: 'acord càlid', next: 'bucle' },
+  ],
+  narration: [],
+};
+window.TIMELINE = TIMELINE;

@@ -1,0 +1,8 @@
+{
+  "name": "nadal",
+  "title": "Bon Nadal des de Ripoll",
+  "format": { "width": 1080, "height": 1920, "fps": 24, "bpm": 120, "duration": 24.0, "frames": 576 },
+  "storyFormat": "F2 morph chain (4 worlds joined by 3 hero-to-hero morphs: the star)",
+  "style": "cut-paper",
+  "review": { "safe": { "top": 240, "bottom": 420, "right": 140 }, "refs": {} }
+}
