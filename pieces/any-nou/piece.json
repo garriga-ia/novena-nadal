@@ -1,0 +1,9 @@
+{
+  "name": "any-nou",
+  "title": "Bon Any Nou des de Ripoll",
+  "format": { "width": 1080, "height": 1920, "fps": 24, "bpm": 120, "duration": 24.0, "frames": 576 },
+  "storyFormat": "locked-off build on one stage: twelve bell strokes fill a row of grapes; silence; 2026 turns 2027 with fireworks",
+  "style": "nit",
+  "scenes": ["src/ripoll.js", "src/nit.js"],
+  "review": { "safe": { "top": 240, "bottom": 420, "right": 140 }, "refs": {} }
+}

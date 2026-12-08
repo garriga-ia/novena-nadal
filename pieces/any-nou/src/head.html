@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bon Any Nou des de Ripoll</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #05081a; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { height: min(100vh, calc(100vw * 16 / 9)); width: auto; aspect-ratio: 9 / 16; display: block; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+"use strict";
+// =====================================================================
+//  BON ANY NOU DES DE RIPOLL (estil nit) — 9:16, 24.0s @ 120 BPM, 24fps, motion on 1s.
+//  New Year's Eve in Ripoll: people gather in the square; twelve bell strokes, a grape each in a row; a held silence;
+//  the 6 of 2026 flips to 7 with fireworks over the bell tower (the loudest hit); the party; Bon Any Nou!
+// =====================================================================
+const FPS = 24, W = 1080, H = 1920;
+const BPM = 120, BEAT = 60 / BPM, E8 = BEAT / 2, E16 = BEAT / 4;
+const DURATION = 24.0;
+const NFRAMES = Math.round(DURATION * FPS);
+const LOOP_T = NFRAMES / FPS;
+const SAFE = { top: 240, bottom: 420, right: 140 };
+const HAND = '"Playfair Display", "Lora", Georgia, "EB Garamond", serif';
+const CX = 540;
+const ERA_LIST = [[0, 24, () => sceneAnyNou()]];
+const STROKES = Array.from({ length: 12 }, (_, k) => 4.75 + k * 0.5);
+const SHOTS = [
+  ['nit',      0, 0.0,  2.0,  'Ripoll on New Year\'s Eve, the star on the bell tower'],
+  ['placa',    0, 2.0,  4.75, 'people gather in the square: Nit de Cap d\'Any, 2026'],
+  ['campanades', 0, 4.75, 10.75, 'twelve bell strokes, a grape each'],
+  ['silenci',  0, 10.75, 12.0, 'the twelfth grape, held: silence'],
+  ['2027',     0, 12.0, 17.0, 'the 6 flips to 7, fireworks, the square jumps'],
+  ['bonany',   0, 17.0, 24.0, 'Bon Any Nou! and the signature; the last fireworks fade'],
+];
+const TIMELINE = {
+  width: W, height: H, fps: FPS, bpm: BPM, duration: DURATION, frames: NFRAMES, loop: LOOP_T, safe: SAFE,
+  format: 'morph-chain',
+  shots: SHOTS.map(([key, era, t0, t1, title], i) => ({ id: i + 1, key, era, t0, t1, title })),
+  cuts: [], morphs: [],
+  cues: { gather: 2.0, cap: 2.25, year: 2.75, bells: 4.75, strokes: STROKES, quiet: 10.75, hit: 12.0, party: 12.0, title: 17.0, sign: 18.0, place: 18.75,
+    dawn0: 98, dawn1: 99, fall: 0, land: 0, llum: 0, fir: 0, walk: 99, out: 99 },
+  acts: [
+    { name: '1 Nit',        role: 'build',   t0: 0.0,  t1: 4.75 },
+    { name: '2 Campanades', role: 'peak',    t0: 4.75, t1: 10.75 },
+    { name: '3 Silenci',    role: 'silence', t0: 10.75, t1: 12.0 },
+    { name: '4 2027',       role: 'gift',    t0: 12.0, t1: 17.0 },
+    { name: '5 Final',      role: 'goodbye', t0: 17.0, t1: 24.0 },
+  ],
+  board: [],
+  narration: [],
+};
+window.TIMELINE = TIMELINE;
