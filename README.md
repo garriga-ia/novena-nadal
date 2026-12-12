@@ -4,7 +4,7 @@ Aquest paquet conté les nou pàgines de la novena, amb el text complet dels pun
 
 ## Contingut
 
-A l'arrel hi ha `index.html` (`https://garriga-ia.github.io/novena-nadal/`). Del 16 al 24 de desembre porta sol al dia que toca; la resta de dies mostra un missatge sense enllaços. Les pàgines dels dies no enllacen entre elles, perquè cadascú només vegi el dia que ha rebut.
+A l'arrel hi ha `index.html` (`https://garriga-ia.github.io/novena-nadal/`). Del 16 al 24 de desembre porta sol al dia que toca; la resta de dies mostra una presentació (compte enrere, els nou temes i com funciona) sense enllaços, pensada per compartir al grup abans del 16. Les pàgines dels dies no enllacen entre elles, perquè cadascú només vegi el dia que ha rebut.
 
 
 Cada carpeta `dia-1` fins a `dia-9` conté:
